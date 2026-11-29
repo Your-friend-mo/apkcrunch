@@ -2,6 +2,7 @@ import os
 import re
 import json
 import xml.etree.ElementTree as ET
+import html as html_mod
 
 BASE_DIR = r"c:\Users\m\Documents\apkcrunch"
 HOST = "https://apkcrunch.comee.online"
@@ -126,7 +127,8 @@ for fn in sorted(html_files):
         no_comments = re.sub(r"<!--.*?-->", " ", no_scripts, flags=re.DOTALL)
         text_only = re.sub(r"<[^>]+>", " ", no_comments)
         words = len(re.findall(r"\b[A-Za-z0-9\._-]+\b", text_only))
-        count = len(re.findall(re.escape(kw), html, flags=re.IGNORECASE))
+        unescaped_html = html_mod.unescape(html)
+        count = len(re.findall(re.escape(kw), unescaped_html, flags=re.IGNORECASE))
         density = (count / max(1, words)) * 100.0
         if density < 1.7 or density > 2.8:
             errors.append(f"{fn}: Keyword '{kw}' density is {density:.2f}% ({count} occurrences in {words} words). Target: ~2.0%")

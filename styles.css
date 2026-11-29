@@ -1567,3 +1567,53 @@ ul.post-nav li a:hover {
 .seo-footer-trust-nav a:hover {
   color: #ffffff;
 }
+
+/* ==========================================================================
+   SEO FEATURED SPOTLIGHT SECTION (MIDDLE PHRASE)
+   ========================================================================== */
+.seo-featured-spotlight {
+  margin: 18px 0 22px;
+  width: 100%;
+  clear: both;
+}
+
+.seo-spotlight-card {
+  background: linear-gradient(135deg, #1b1b1b 0%, #111111 100%);
+  border: 1px solid #2a2a2a;
+  border-left: 4px solid #ff3434;
+  border-radius: 6px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.seo-spotlight-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: #ff3434;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.seo-spotlight-phrase {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.seo-spotlight-phrase strong {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #ff3434;
+  text-underline-offset: 3px;
+}
+
