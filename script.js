@@ -229,11 +229,6 @@
   const currentFile = (window.location.pathname.split("/").pop() || "index.html").split("?")[0];
   const isListingPage = [
     "index.html",
-    "apkcrunch-co.html",
-    "apkcrunch-com.html",
-    "apkcrunch-dot-com.html",
-    "apkcrunch.com.html",
-    "ouvrecettte-porte-cajun-lyrics.html",
     ""
   ].indexOf(currentFile) !== -1;
 

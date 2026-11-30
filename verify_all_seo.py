@@ -97,18 +97,32 @@ for fn in sorted(html_files):
     # 11. Keyword Density Check (for game pages and keyword landing pages)
     kw = None
     slug = fn.replace(".html", "")
-    if slug in app_slugs:
+    if fn == "index.html":
+        unescaped_html = html_mod.unescape(html)
+        p_main = re.compile(r'\bapkcrunch\b(?!\s+(?:co|com)\b)(?!\.com\b)', re.I)
+        p_co = re.compile(r'\bapkcrunch co\b', re.I)
+        p_com = re.compile(r'\bapkcrunch com\b', re.I)
+        p_dot_com = re.compile(r'\bapkcrunch\.com\b', re.I)
+        p_lyrics = re.compile(r'\bouvrecettte porte cajun lyrics\b', re.I)
+
+        c_main = len(p_main.findall(unescaped_html))
+        c_co = len(p_co.findall(unescaped_html))
+        c_com = len(p_com.findall(unescaped_html))
+        c_dot_com = len(p_dot_com.findall(unescaped_html))
+        c_lyrics = len(p_lyrics.findall(unescaped_html))
+
+        if c_main != 15:
+            errors.append(f"index.html: Expected exactly 15 occurrences of main keyword 'apkcrunch', found {c_main}")
+        if not (11 <= c_co <= 12):
+            errors.append(f"index.html: Expected 11-12 occurrences of 'apkcrunch co', found {c_co}")
+        if not (11 <= c_com <= 12):
+            errors.append(f"index.html: Expected 11-12 occurrences of 'apkcrunch com', found {c_com}")
+        if not (11 <= c_dot_com <= 12):
+            errors.append(f"index.html: Expected 11-12 occurrences of 'apkcrunch.com', found {c_dot_com}")
+        if not (11 <= c_lyrics <= 12):
+            errors.append(f"index.html: Expected 11-12 occurrences of 'ouvrecettte porte cajun lyrics', found {c_lyrics}")
+    elif slug in app_slugs:
         kw = app_slugs[slug]
-    elif fn == "index.html":
-        kw = "apkcrunch"
-    elif fn == "apkcrunch-co.html":
-        kw = "apkcrunch co"
-    elif fn == "apkcrunch-com.html":
-        kw = "apkcrunch com"
-    elif fn in ["apkcrunch-dot-com.html", "apkcrunch.com.html"]:
-        kw = "apkcrunch.com"
-    elif fn == "ouvrecettte-porte-cajun-lyrics.html":
-        kw = "ouvrecettte porte cajun lyrics"
     elif fn == "popular-games.html":
         kw = "popular mod apk games"
     elif fn == "action-games.html":
