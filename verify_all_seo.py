@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 import html as html_mod
 
 BASE_DIR = r"c:\Users\m\Documents\apkcrunch"
-HOST = "https://apkcrunch.comee.online"
+HOST = "https://apkcrunch.comdi.shop"
 
 html_files = [f for f in os.listdir(BASE_DIR) if f.endswith(".html")]
 print(f"Auditing {len(html_files)} HTML files in {BASE_DIR}...")
@@ -73,7 +73,7 @@ for fn in sorted(html_files):
     canon_match = re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']*)["\']', html, flags=re.IGNORECASE)
     if not canon_match:
         errors.append(f"{fn}: Missing canonical tag")
-    elif not canon_match.group(1).startswith("https://apkcrunch.comee.online"):
+    elif not canon_match.group(1).startswith(HOST):
         errors.append(f"{fn}: Canonical points to wrong domain: '{canon_match.group(1)}'")
 
     # 9. JSON-LD Check
@@ -160,7 +160,7 @@ else:
         if len(urls) < 30:
             errors.append(f"sitemap.xml has too few URLs ({len(urls)})")
         for u in urls:
-            if not u.startswith("https://apkcrunch.comee.online"):
+            if not u.startswith(HOST):
                 errors.append(f"sitemap.xml URL does not point to live domain: {u}")
     except Exception as e:
         errors.append(f"sitemap.xml is invalid XML: {e}")
@@ -172,7 +172,7 @@ if not os.path.exists(robots_path):
 else:
     with open(robots_path, "r", encoding="utf-8") as f:
         robots_content = f.read()
-    if "Sitemap: https://apkcrunch.comee.online/sitemap.xml" not in robots_content:
+    if f"Sitemap: {HOST}/sitemap.xml" not in robots_content:
         errors.append("robots.txt missing live Sitemap directive")
     if "User-agent: *" not in robots_content:
         errors.append("robots.txt missing User-agent: *")

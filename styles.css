@@ -1412,10 +1412,12 @@ ul.post-nav li a:hover {
   font-size: 19px;
   font-weight: 700;
   color: #070707;
+  margin-top: 24px;
   margin-bottom: 12px;
   border-bottom: 2px solid #bf353a;
   padding-bottom: 8px;
-  display: inline-block;
+  display: block;
+  clear: both;
 }
 
 .seo-section-card h3 {
@@ -1447,11 +1449,12 @@ ul.post-nav li a:hover {
   padding: 14px 16px;
 }
 
+.seo-faq-item h3,
 .seo-faq-item h4 {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #070707;
-  margin-bottom: 6px;
+  margin: 0 0 6px 0;
 }
 
 .seo-faq-item p {
@@ -1551,6 +1554,22 @@ ul.post-nav li a:hover {
   font-size: 13.5px;
   color: #555555;
   line-height: 1.5;
+}
+
+.seo-features-list {
+  padding-left: 20px;
+  margin: 12px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: #555555;
+  line-height: 1.5;
+}
+
+.seo-features-list li {
+  list-style: disc;
+  margin-left: 15px;
 }
 
 .seo-footer-trust-nav {

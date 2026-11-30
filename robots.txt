@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apkcrunch.comee.online/sitemap.xml
+Sitemap: https://apkcrunch.comdi.shop/sitemap.xml
